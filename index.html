@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Registration</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gradient-to-r from-blue-100 to-indigo-200 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl p-8">
+
+  <h2 class="text-2xl font-bold text-center text-indigo-600 mb-6">
+    User Registration Form
+  </h2>
+
+  <form id="htmlForm" class="space-y-4">
+
+    <!-- Name -->
+    <input id="name" type="text"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Full Name">
+
+    <!-- Email -->
+    <input id="email" type="email"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Email Address">
+
+    <!-- Register Number -->
+    <input id="regno" type="text"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Register Number">
+
+    <!-- Password -->
+    <input id="password" type="password"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Password">
+
+    <!-- Gender -->
+    <div>
+      <label class="font-semibold text-gray-700">Gender</label>
+      <div class="flex gap-6 mt-2">
+        <label class="flex items-center gap-2">
+          <input type="radio" name="gender" value="Male"> Male
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="gender" value="Female"> Female
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="radio" name="gender" value="Other"> Other
+        </label>
+      </div>
+    </div>
+
+    <!-- Course -->
+    <select id="course"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <option>Select Course</option>
+      <option>B.Sc Computer Science</option>
+      <option>BCA</option>
+      <option>B.Tech</option>
+    </select>
+
+    <!-- Phone -->
+    <input id="phone" type="text"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Phone Number">
+
+    <!-- Address -->
+    <textarea id="address"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Address"></textarea>
+
+    <!-- CGPA -->
+    <input id="cgpa" type="text"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="CGPA">
+
+    <!-- Arrears -->
+    <input id="arrears" type="number"
+      class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      placeholder="Number of Arrears">
+
+    <!-- Button -->
+    <button
+      class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition duration-300">
+      Register
+    </button>
+
+    <!-- Message -->
+    <p id="msg" class="text-center font-semibold mt-2"></p>
+
+  </form>
+</div>
+
+<!-- JavaScript Validation -->
+<script>
+document.getElementById("htmlForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  let msg = document.getElementById("msg");
+
+  if(name === "" || email === ""){
+    msg.textContent = "❌ Please fill Name and Email";
+    msg.className = "text-red-600 text-center font-semibold";
+  } else {
+    msg.textContent = "✅ Registration Successful";
+    msg.className = "text-green-600 text-center font-semibold";
+  }
+});
+</script>
+
+</body>
+</html>
